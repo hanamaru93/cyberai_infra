@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  debian-app:
+    build: ./services/debian-app
+    container_name: debian13-app
+    env_file: .env
+    depends_on:
+      - mariadb
+    ports:
+     - "8000:8000" # App Python
+     - "2222:22"   # SSH
+    volumes:
+      - ./volumes/app-data:/opt/app/data
+      - ./volumes/zabbix:/etc/zabbix
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:11
+    container_name: mariadb
+    env_file: .env
+    volumes:
+     - ./volumes/mariadb:/var/lib/mysql
+     - ./services/mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  networks:
+    default:
+      name: backend

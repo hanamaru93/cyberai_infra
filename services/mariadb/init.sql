@@ -1,0 +1,4 @@
+CREATE DATABASE appdb;
+CREATE USER 'appuser'@'%' IDENTIFIED BY 'changeme';
+GRANT ALL PRIVELEGES ON appdb.* TO 'appuser'@'%';
+FLUSH PRIVILEGES;
